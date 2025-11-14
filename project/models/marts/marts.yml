@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: mart_imp_combined
+    description: The mart_imp_combined model consolidates data from multiple source tables, including customer, product, vendor, and sales information, to create a unified dataset. It performs joins between the fact table (fct_imp_sales) and dimension tables (dim_imp_customer, dim_imp_product, dim_imp_vendor) to enrich the sales data with detailed attributes such as customer details, product specifications, and vendor information. This model is designed to facilitate comprehensive analysis of sales performance and related attributes.
+    columns:
+      - name: sales_id
+        description: A unique identifier for each sales transaction in the fact table.
+        data_type: text
+      - name: customer_id
+        description: A unique identifier for each customer, used to link sales data to customer details.
+        data_type: integer
+      - name: item_id
+        description: A unique identifier for each product item, used to link sales data to product details.
+        data_type: integer
+      - name: vendor_id
+        description: Unique identifier for the vendor associated with the sales transaction.
+        data_type: text
+      - name: customer_name
+        description: Name of the customer who made the purchase.
+        data_type: text
+      - name: pch_number
+        description: The purchasing number associated with the customer, used for tracking and identification.
+        data_type: integer
+      - name: province_code
+        description: The code representing the province associated with the customer. This is typically a short abbreviation used for geographic identification.
+        data_type: text
+      - name: item_description
+        description: A textual description of the product or item being sold, providing details about its characteristics or purpose.
+        data_type: text
+      - name: din
+        description: The Drug Identification Number (DIN) assigned to pharmaceutical products, used for regulatory and identification purposes.
+        data_type: text
+      - name: item_category
+        description: Represents the category or classification of the item, which helps in grouping similar products for analysis and reporting.
+        data_type: text
+      - name: item_size
+        description: Indicates the size or dimensions of the item, providing details about its physical characteristics.
+        data_type: text
+      - name: upc_gtin
+        description: The Universal Product Code (UPC) or Global Trade Item Number (GTIN) used for uniquely identifying the item in inventory and sales systems.
+        data_type: character varying
+      - name: vendor_name
+        description: The name of the vendor associated with the sales transaction. This is sourced from the dim_imp_vendor table.
+        data_type: text
+      - name: quantity_sold
+        description: The total quantity of items sold in the sales transaction. This is sourced from the fct_imp_sales table.
+        data_type: integer
+      - name: amount_less_upcharge
+        description: The monetary amount of the sales transaction excluding any upcharges. This is sourced from the fct_imp_sales table.
+        data_type: numeric
+      - name: amount_with_upcharge
+        description: The total sales amount including any upcharges applied to the base price.
+        data_type: numeric
+      - name: draw_rate
+        description: The rate at which inventory is drawn down or consumed, typically expressed as a percentage.
+        data_type: numeric
+      - name: rec_rate
+        description: The recovery rate, indicating the percentage of sales or inventory that is recovered or returned.
+        data_type: numeric
+      - name: nwda
+        description: Represents the net wholesale dollar amount for the sales transaction, providing a measure of the revenue generated before any additional charges or adjustments.
+        data_type: character varying
+      - name: sales_month
+        description: Indicates the month during which the sales transaction occurred, formatted as a date or timestamp for tracking and analysis purposes.
+        data_type: date

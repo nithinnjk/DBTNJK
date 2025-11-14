@@ -1,0 +1,294 @@
+version: 2
+
+sources:
+  - name: raw_tables
+    schema: raw
+    tables:
+      - name: raw_nuquest
+      - name: raw_kohl_and_frisch
+      - name: raw_distributor_accts
+      - name: raw_imperial
+      - name: raw_fj_wadden
+      - name: raw_molecule_list
+      - name: raw_store_members
+      - name: raw_mckesson
+models:
+  - name: src_nuquest
+    description: The src_nuquest model processes raw data from the raw_nuquest source table, cleans and standardizes the data by handling nulls and invalid values, and transforms it into a structured format. It includes deduplication to ensure data integrity and provides cleaned fields such as customer information, item details, shipment quantities, and financial metrics for further analysis.
+    columns:
+      - name: province
+        data_type: text
+        description: The province where the transaction occurred, cleaned and standardized to uppercase format.
+      - name: customer_id
+        data_type: character varying
+        data_tests:
+          - not_null
+          - unique
+        description: A unique identifier for the customer, cleaned to remove invalid or null values.
+      - name: pch_number
+        data_type: integer
+        description: The purchase number associated with the transaction, cleaned and cast to an integer.
+      - name: customer_name
+        data_type: text
+        description: The name of the customer, standardized to uppercase and trimmed to remove leading and trailing spaces.
+      - name: sales_date
+        data_type: date
+        description: The date when the sales transaction occurred, formatted as a date type.
+      - name: item_id
+        data_type: character varying
+        data_tests:
+          - unique
+          - not_null
+        description: The unique identifier for the item sold, representing the product code or SKU.
+      - name: din
+        data_type: integer
+        description: Drug Identification Number (DIN) is a unique numeric identifier assigned to a drug product in Canada. It is used to identify the product's manufacturer, brand name, active ingredients, strength, and dosage form.
+      - name: item_description
+        data_type: text
+        description: A textual description of the item, providing details about its characteristics, purpose, or usage.
+      - name: gtin
+        data_type: character varying
+        description: Global Trade Item Number (GTIN) is a unique identifier for trade items, used internationally to identify products and facilitate their tracking and management in supply chains.
+      - name: vendor_name
+        data_type: text
+        description: The name of the vendor supplying the item. This column is cleaned to remove null or invalid values and trimmed for consistency.
+      - name: quantity_shipped
+        data_type: integer
+        description: The number of items shipped to the customer. This column is cleaned to ensure valid integer values and remove null or invalid entries.
+      - name: amount_invoiced
+        data_type: numeric
+        description: The total monetary amount invoiced for the shipped items. This column is cleaned to ensure valid numeric values and remove null or invalid entries.
+      - name: rec_rate
+        data_type: numeric
+        description: The recommended rate for the item, typically used to suggest optimal usage or pricing.
+      - name: draw_rate
+        data_type: numeric
+        description: The draw rate for the item, indicating the rate at which the item is consumed or utilized.
+  - name: src_kohl_and_frisch
+    description: The src_kohl_and_frisch model processes raw data from the 'raw_kohl_and_frisch' table in the 'pcc_dbt_practice' database. It cleans and transforms the data by handling null values, trimming whitespace, and casting columns to appropriate data types. The model ensures data quality by removing duplicates and provides a structured dataset for further analysis, including sales, vendor, store, item, and compliance-related information.
+    columns:
+      - name: sales_date
+        description: The date on which the sales transaction occurred, formatted as a date.
+        data_type: date
+      - name: vendor_name
+        description: The name of the vendor or supplier involved in the transaction.
+        data_type: text
+      - name: vendor_id
+        description: The unique identifier for the vendor or supplier.
+        data_type: text
+        data_tests:
+          - not_null
+          - unique
+      - name: pch_number
+        description: The unique identifier for the PCH store, represented as an integer.
+        data_type: integer
+      - name: pch_store_name
+        description: The name of the PCH store, represented as text.
+        data_type: text
+      - name: store_id
+        description: The unique identifier for the store, represented as a character varying field.
+        data_type: character varying
+        data_tests:
+          - not_null
+          - unique
+      - name: store_name
+        description: The name of the store where the transaction occurred. This field provides a human-readable identifier for the store.
+        data_type: text
+      - name: store_province
+        description: The province in which the store is located. This field helps in identifying the geographical location of the store.
+        data_type: text
+      - name: item_id
+        description: A unique identifier for the item involved in the transaction. This field is used to distinguish individual products.
+        data_type: integer
+        data_tests:
+          - not_null
+          - unique
+      - name: program
+        description: Indicates the specific program or initiative associated with the item. This could represent a promotional campaign, a rebate program, or other organizational efforts.
+        data_type: text
+      - name: molecule_group_extended
+        description: Represents the extended classification or grouping of the molecule associated with the item. This provides additional context about the chemical or pharmaceutical properties of the item.
+        data_type: text
+      - name: item_description
+        description: Provides a detailed textual description of the item, including its name, characteristics, or other relevant information for identification.
+        data_type: text
+      - name: item_type
+        description: Indicates the type of item, such as pharmaceutical, over-the-counter, or other categories.
+        data_type: text
+      - name: brand_generic_flag
+        description: Specifies whether the item is branded or generic, helping to distinguish between product types.
+        data_type: text
+      - name: din
+        description: Represents the Drug Identification Number, a unique identifier assigned to drugs in Canada.
+        data_type: bigint
+      - name: upc
+        description: The Universal Product Code (UPC) is a unique identifier for products, typically used for tracking and inventory purposes.
+        data_type: character varying
+      - name: quantity
+        description: The number of units of the item sold or processed in the transaction.
+        data_type: integer
+      - name: total_value
+        description: The total monetary value of the transaction, calculated as the product of quantity and unit price.
+        data_type: numeric
+      - name: less_upcharge
+        description: Represents the monetary value after deducting the upcharge from the total value. This column is used to calculate the net cost of items.
+        data_type: numeric
+      - name: draw_rate
+        description: Indicates the rate at which items are drawn or utilized, expressed as a decimal value. It is used for inventory and usage analysis.
+        data_type: numeric
+      - name: rec_rate
+        description: Represents the recommended rate for items, expressed as a decimal value. This column is used for compliance and pricing recommendations.
+        data_type: numeric
+      - name: k_and_f_qualified
+        description: Indicates whether the transaction qualifies under Kohl and Frisch criteria. A value of 1 represents qualification, while 0 represents non-qualification.
+        data_type: integer
+      - name: k_and_f_rebate
+        description: The monetary rebate amount provided for transactions that qualify under Kohl and Frisch criteria. Represented as a numeric value.
+        data_type: numeric
+      - name: compliance_flag
+        description: A flag indicating compliance status. Typically used to denote whether the transaction adheres to specific compliance requirements.
+        data_type: text
+  - name: src_imperial
+    description: The src_imperial model processes raw data from the 'raw_imperial' table, cleans and standardizes it by handling null values, trimming whitespace, and converting data types. It includes deduplication to ensure unique records and provides a structured dataset for sales, vendor, customer, and item information, including metrics like quantity sold, amounts with and without upcharge, and rates such as draw and rec rates.
+    columns:
+      - name: sales_month
+        description: The date representing the month of sales activity. This column is cleaned to ensure valid date values and excludes null or invalid entries.
+        data_type: date
+      - name: vendor_name
+        description: The name of the vendor associated with the sales transaction. This column is trimmed and cleaned to remove null or invalid values.
+        data_type: text
+      - name: vendor_id
+        description: The unique identifier for the vendor, represented in uppercase format. This column is cleaned to ensure valid and non-null values.
+        data_type: text
+        data_tests:
+          - not_null
+          - unique
+      - name: province_code
+        description: The code representing the province where the transaction occurred. This is typically a standardized abbreviation (e.g., 'ON' for Ontario, 'BC' for British Columbia).
+        data_type: text
+      - name: customer_id
+        description: A unique identifier for the customer involved in the transaction. This is an integer value used to distinguish individual customers.
+        data_type: integer
+        data_tests:
+          - not_null
+          - unique
+      - name: pch_number
+        description: The PCH (Product Category Hierarchy) number associated with the transaction. This is an integer value used to categorize products or transactions.
+        data_type: integer
+      - name: customer_name
+        description: The name of the customer associated with the transaction. This field is cleaned to remove null or invalid values.
+        data_type: text
+      - name: item_id
+        description: A unique identifier for the item involved in the transaction. This field is cast to an integer and cleaned to ensure valid data.
+        data_type: integer
+        data_tests:
+          - not_null
+          - unique
+      - name: item_description
+        description: A textual description of the item involved in the transaction. This field is cleaned to remove null or invalid values.
+        data_type: text
+      - name: din
+        description: The Drug Identification Number (DIN) is a unique identifier assigned to a drug product in Canada. It is used to track and regulate pharmaceutical products.
+        data_type: text
+      - name: item_category
+        description: The category or classification of the item, typically used to group similar products together for organizational or analytical purposes.
+        data_type: text
+      - name: item_size
+        description: The size or packaging details of the item, which may include dimensions, volume, or weight depending on the product type.
+        data_type: text
+      - name: upc_gtin
+        description: The Universal Product Code (UPC) or Global Trade Item Number (GTIN) associated with the item. This is used for product identification and tracking.
+        data_type: character varying
+      - name: quantity_sold
+        description: The total number of units of the item sold during the specified sales period.
+        data_type: integer
+      - name: amount_less_upcharge
+        description: The monetary amount for the item excluding any additional upcharges or fees.
+        data_type: numeric
+      - name: amount_with_upcharge
+        description: The total monetary amount including any additional upcharges applied to the base price.
+        data_type: numeric
+      - name: draw_rate
+        description: The rate at which items are drawn or utilized, typically expressed as a percentage or ratio.
+        data_type: numeric
+      - name: rec_rate
+        description: The recommended rate for usage or consumption, often provided as a guideline or standard.
+        data_type: numeric
+      - name: nwda
+        description: Represents the NWDA (National Wholesale Drug Association) code or identifier associated with the item. This column is cleaned to remove invalid or null values and is stored as a character varying type.
+        data_type: character varying
+  - name: src_fj_wadden
+    description: The src_fj_wadden model processes raw data from the 'raw_fj_wadden' table in the 'pcc_dbt_practice' database. It cleans and standardizes the data by handling null values, trimming whitespace, and converting data types. The model ensures data quality by removing duplicates and provides a refined dataset for further analysis, including details about products, vendors, customers, invoices, and shipment quantities.
+    columns:
+      - name: product_description
+        description: A cleaned and trimmed textual description of the product. Null values and invalid entries such as 'N/A', 'NULL', 'NA', etc., are replaced with NULL.
+        data_type: text
+      - name: distribution_description
+        description: A cleaned and trimmed textual description of the distribution method or channel. Null values and invalid entries such as 'N/A', 'NULL', 'NA', etc., are replaced with NULL.
+        data_type: text
+      - name: item_id
+        description: The unique identifier for the item. Null values and invalid entries such as 'N/A', 'NULL', 'NA', etc., are replaced with NULL.
+        data_type: character varying
+        data_tests:
+          - not_null
+          - unique
+      - name: vendor_name
+        description: The name of the vendor supplying the product. This column is cleaned to ensure it is in uppercase and trimmed of unnecessary spaces or invalid values.
+        data_type: text
+      - name: customer_id
+        description: A unique identifier for the customer. This column is cast as an integer and cleaned to remove invalid or null values.
+        data_type: integer
+        data_tests:
+          - not_null
+          - unique
+      - name: pch_code
+        description: The PCH code associated with the transaction. This column is cast as an integer and cleaned to ensure it contains valid data.
+        data_type: integer
+      - name: customer_name
+        description: The name of the customer associated with the transaction. This field is cleaned to remove null or invalid values and trimmed for consistency.
+        data_type: text
+      - name: invoice_id
+        description: A unique identifier for the invoice associated with the transaction. This field is cast as an integer and cleaned to ensure valid data.
+        data_type: integer
+        data_tests:
+          - not_null
+          - unique
+      - name: upc
+        description: The Universal Product Code (UPC) of the item involved in the transaction. This field is cast as a bigint and cleaned to remove null or invalid values.
+        data_type: bigint
+      - name: quantity_shipped
+        description: The number of items shipped for a specific transaction. This value is represented as an integer and indicates the quantity of goods delivered.
+        data_type: integer
+      - name: invoiced_amount
+        description: The total monetary amount invoiced for a transaction. This value is represented as a numeric type with up to two decimal places, reflecting the financial value of the transaction.
+        data_type: numeric
+      - name: invoice_date
+        description: The date on which the invoice was issued for a transaction. This value is represented as a date type and provides the timeline of the transaction.
+        data_type: date
+  - name: src_distributor_accts
+    description: The src_distributor_accts model processes raw distributor account data by cleaning and standardizing the fields, removing invalid or placeholder values, and deduplicating the records. It ensures the data is ready for downstream analysis by handling nulls, trimming whitespace, and converting data types where necessary.
+    columns:
+      - name: store_no
+        description: Represents the store number associated with the distributor account. Null values and invalid entries such as 'N/A', 'NULL', 'NA', 'null', and 'n/a' are cleaned and replaced with NULL.
+        data_type: character varying
+        data_tests:
+          - not_null
+          - unique
+      - name: is_active
+        description: Indicates whether the distributor account is active. It is an integer field derived from the 'active' column, where invalid entries are cleaned and replaced with NULL.
+        data_type: integer
+      - name: customer_no
+        description: Represents the customer number linked to the distributor account. Null values and invalid entries such as 'N/A', 'NULL', 'NA', 'null', and 'n/a' are cleaned and replaced with NULL.
+        data_type: character varying
+        data_tests:
+          - not_null
+          - unique
+      - name: distributor
+        description: The name or identifier of the distributor associated with the account. This field is cleaned to remove invalid or placeholder values.
+        data_type: text
+      - name: comments
+        description: Additional notes or remarks related to the distributor account. This field is trimmed and cleaned to ensure meaningful content.
+        data_type: text
+      - name: ltc
+        description: A field representing specific information or codes related to the distributor account. It is cleaned to exclude invalid or placeholder values.
+        data_type: text

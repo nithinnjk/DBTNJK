@@ -1,0 +1,107 @@
+[0m11:21:47.295254 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D9A749F310>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D9A7493E50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D9A7490590>]}
+
+
+============================== 11:21:47.303257 | 8e32db53-8fc1-4f6b-bffc-1d2630e2aa08 ==============================
+[0m11:21:47.303257 [info ] [MainThread]: Running with dbt=1.10.13
+[0m11:21:47.304255 [debug] [MainThread]: running dbt with arguments {'profiles_dir': 'C:\\Users\\Nithi\\.dbt', 'no_print': 'None', 'invocation_command': 'dbt init dbt', 'cache_selected_only': 'False', 'target_path': 'None', 'warn_error': 'None', 'indirect_selection': 'eager', 'partial_parse': 'True', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True', 'fail_fast': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_path': 'logs', 'use_experimental_parser': 'False', 'version_check': 'True', 'quiet': 'False', 'introspect': 'True', 'empty': 'None', 'log_cache_events': 'False', 'debug': 'False', 'log_format': 'default', 'use_colors': 'True', 'printer_width': '80', 'write_json': 'True'}
+[0m11:21:59.105025 [debug] [MainThread]: Starter project path: C:\Users\Nithi\git\DBTNJK\venv\Lib\site-packages\dbt\include\starter_project
+[0m11:21:59.182499 [info ] [MainThread]: 
+Your new dbt project "project" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m11:21:59.183500 [info ] [MainThread]: Setting up your profile.
+[0m11:24:48.050603 [info ] [MainThread]: Profile project written to C:\Users\Nithi\.dbt\profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m11:24:48.051604 [debug] [MainThread]: Command `dbt init` succeeded at 11:24:48.051604 after 180.94 seconds
+[0m11:24:48.052610 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D9AAB456D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D9A3E3B150>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D9AAB24750>]}
+[0m11:24:48.053607 [debug] [MainThread]: Flushing usage events
+[0m11:24:48.269085 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:24:55.797906 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C7208D18D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C7208D09D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C7208D0F90>]}
+
+
+============================== 11:24:55.802909 | 3c024e30-052a-485b-9281-02e9fb4ff78b ==============================
+[0m11:24:55.802909 [info ] [MainThread]: Running with dbt=1.10.13
+[0m11:24:55.804905 [debug] [MainThread]: running dbt with arguments {'log_format': 'default', 'profiles_dir': 'C:\\Users\\Nithi\\.dbt', 'printer_width': '80', 'write_json': 'True', 'invocation_command': 'dbt debug', 'warn_error': 'None', 'log_path': 'logs', 'partial_parse': 'True', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True', 'fail_fast': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'indirect_selection': 'eager', 'version_check': 'True', 'use_experimental_parser': 'False', 'introspect': 'True', 'quiet': 'False', 'empty': 'None', 'log_cache_events': 'False', 'debug': 'False', 'no_print': 'None', 'use_colors': 'True', 'cache_selected_only': 'False', 'target_path': 'None'}
+[0m11:24:55.833007 [info ] [MainThread]: dbt version: 1.10.13
+[0m11:24:55.835010 [info ] [MainThread]: python version: 3.11.3
+[0m11:24:55.836007 [info ] [MainThread]: python path: C:\Users\Nithi\git\DBTNJK\venv\Scripts\python.exe
+[0m11:24:55.837009 [info ] [MainThread]: os info: Windows-10-10.0.26200-SP0
+[0m11:24:55.916789 [info ] [MainThread]: Error importing adapter: No module named 'dbt.adapters.snowflake'
+[0m11:24:55.919792 [info ] [MainThread]: Using profiles dir at C:\Users\Nithi\.dbt
+[0m11:24:55.920791 [info ] [MainThread]: Using profiles.yml file at C:\Users\Nithi\.dbt\profiles.yml
+[0m11:24:55.921792 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\Nithi\git\DBTNJK\dbt_project.yml
+[0m11:24:55.922790 [info ] [MainThread]: Configuration:
+[0m11:24:55.923794 [info ] [MainThread]:   profiles.yml file [[31mERROR invalid[0m]
+[0m11:24:55.924799 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m11:24:55.925791 [info ] [MainThread]: Required dependencies:
+[0m11:24:55.926792 [debug] [MainThread]: Executing "git --help"
+[0m11:24:56.065561 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--super-prefix=<path>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m11:24:56.066558 [debug] [MainThread]: STDERR: "b''"
+[0m11:24:56.067559 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m11:24:56.068560 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m11:24:56.069561 [info ] [MainThread]: [31m2 checks failed:[0m
+[0m11:24:56.070561 [info ] [MainThread]: Could not load dbt_project.yml
+Profile loading failed for the following reason:
+Runtime Error
+  Credentials in profile "dbtlearn", target "dev" invalid: Runtime Error
+    Could not find adapter type snowflake!
+
+
+[0m11:24:56.071560 [info ] [MainThread]: Project loading failed for the following reason:
+ project path <C:\Users\Nithi\git\DBTNJK\dbt_project.yml> not found
+
+[0m11:24:56.072560 [debug] [MainThread]: Command `dbt debug` failed at 11:24:56.072560 after 0.46 seconds
+[0m11:24:56.073561 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C72075BCD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C71FA45990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C719F7C8D0>]}
+[0m11:24:56.074559 [debug] [MainThread]: Flushing usage events
+[0m11:24:56.233935 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:26:39.916698 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D499D61010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D499D561D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D499D560D0>]}
+
+
+============================== 11:26:39.921695 | 55317065-be08-49b3-bc54-71a34c188ee8 ==============================
+[0m11:26:39.921695 [info ] [MainThread]: Running with dbt=1.10.13
+[0m11:26:39.922695 [debug] [MainThread]: running dbt with arguments {'profiles_dir': 'C:\\Users\\Nithi\\.dbt', 'cache_selected_only': 'False', 'no_print': 'None', 'invocation_command': 'dbt debug', 'target_path': 'None', 'warn_error': 'None', 'indirect_selection': 'eager', 'fail_fast': 'False', 'log_path': 'logs', 'send_anonymous_usage_stats': 'True', 'partial_parse': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'use_experimental_parser': 'False', 'version_check': 'True', 'introspect': 'True', 'quiet': 'False', 'empty': 'None', 'log_cache_events': 'False', 'debug': 'False', 'log_format': 'default', 'use_colors': 'True', 'printer_width': '80', 'write_json': 'True'}
+[0m11:26:39.944697 [info ] [MainThread]: dbt version: 1.10.13
+[0m11:26:39.945696 [info ] [MainThread]: python version: 3.11.3
+[0m11:26:39.946697 [info ] [MainThread]: python path: C:\Users\Nithi\git\DBTNJK\venv\Scripts\python.exe
+[0m11:26:39.946697 [info ] [MainThread]: os info: Windows-10-10.0.26200-SP0
+[0m11:26:40.017598 [info ] [MainThread]: Error importing adapter: No module named 'dbt.adapters.snowflake'
+[0m11:26:40.020600 [info ] [MainThread]: Using profiles dir at C:\Users\Nithi\.dbt
+[0m11:26:40.020600 [info ] [MainThread]: Using profiles.yml file at C:\Users\Nithi\.dbt\profiles.yml
+[0m11:26:40.021600 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\Nithi\git\DBTNJK\dbt_project.yml
+[0m11:26:40.022601 [info ] [MainThread]: Configuration:
+[0m11:26:40.023601 [info ] [MainThread]:   profiles.yml file [[31mERROR invalid[0m]
+[0m11:26:40.024599 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m11:26:40.025612 [info ] [MainThread]: Required dependencies:
+[0m11:26:40.026623 [debug] [MainThread]: Executing "git --help"
+[0m11:26:40.201886 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--super-prefix=<path>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m11:26:40.204890 [debug] [MainThread]: STDERR: "b''"
+[0m11:26:40.206895 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m11:26:40.207887 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m11:26:40.208979 [info ] [MainThread]: [31m2 checks failed:[0m
+[0m11:26:40.209990 [info ] [MainThread]: Could not load dbt_project.yml
+Profile loading failed for the following reason:
+Runtime Error
+  Credentials in profile "dbtlearn", target "dev" invalid: Runtime Error
+    Could not find adapter type snowflake!
+
+
+[0m11:26:40.210986 [info ] [MainThread]: Project loading failed for the following reason:
+ project path <C:\Users\Nithi\git\DBTNJK\dbt_project.yml> not found
+
+[0m11:26:40.212992 [debug] [MainThread]: Command `dbt debug` failed at 11:26:40.212992 after 0.46 seconds
+[0m11:26:40.214998 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D499DE5B90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D4930EB210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D4930EB110>]}
+[0m11:26:40.217005 [debug] [MainThread]: Flushing usage events
+[0m11:26:40.457691 [debug] [MainThread]: An error was encountered while trying to flush usage events

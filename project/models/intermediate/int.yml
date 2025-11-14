@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: src_tables
+    schema: public_src
+    tables:
+      - name: src_nuquest
+      - name: src_kohl_and_frisch
+      - name: src_distributor_accts
+      - name: src_imperial
+      - name: src_fj_wadden
+      - name: src_molecule_list

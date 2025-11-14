@@ -1,0 +1,319 @@
+version: 2
+
+sources:
+  - name: int_tables
+    schema: public_intermediate
+    tables:
+      - name: int_nuquest
+      - name: int_kohl_and_frisch
+      - name: int_distributor_accts
+      - name: int_imperial
+      - name: int_fj_wadden
+      - name: int_molecule_list
+models:
+  - name: dim_distributor_accts
+    description: The dim_distributor_accts model serves as a dimensional table that provides a structured view of distributor account data. It sources its data from the intermediate table int_distributor_accts within the public_intermediate schema of the pcc_dbt_practice database. This model is designed to facilitate analysis and reporting by organizing distributor account information in a format optimized for querying and business intelligence purposes.
+    columns:
+      - name: store_no
+        description: Represents the unique identifier for a store. Typically used to distinguish individual store locations.
+        data_type: character varying
+      - name: is_active
+        description: Indicates whether the distributor account is currently active. A value of 1 represents active, while 0 represents inactive.
+        data_type: integer
+      - name: customer_no
+        description: Represents the unique identifier for a customer associated with the distributor account.
+        data_type: character varying
+      - name: distributor
+        description: The name or identifier of the distributor associated with the account.
+        data_type: text
+      - name: comments
+        description: Additional notes or remarks related to the distributor account.
+        data_type: text
+      - name: ltc
+        description: A field representing long-term classification or other relevant categorization for the account.
+        data_type: text
+  - name: dim_fjw_customer
+    description: The dim_fjw_customer model is a dimension table that provides a deduplicated view of customer data sourced from the int_fj_wadden intermediate table. It includes key customer attributes such as customer_id, pch_code, and customer_name, which are essential for analytics and reporting purposes.
+    columns:
+      - name: customer_id
+        description: A unique identifier for each customer, used to distinguish individual customers in the dataset.
+        data_type: integer
+      - name: pch_code
+        description: A code representing the purchase channel, indicating the method or platform through which the customer made their purchase.
+        data_type: integer
+      - name: customer_name
+        description: The name of the customer, used for identification and personalization purposes.
+        data_type: text
+  - name: dim_fjw_product_and_vendor
+    description: The dim_fjw_product_and_vendor model is designed to provide a deduplicated view of product and vendor information. It sources data from the int_fj_wadden intermediate table and transforms it to include key attributes such as item_id, product_description, distribution_description, vendor_name, and upc. This model ensures data consistency and eliminates duplicate records for streamlined analysis.
+    columns:
+      - name: item_id
+        description: A unique identifier for each product item in the dataset.
+        data_type: character varying
+      - name: product_description
+        description: A textual description providing details about the product.
+        data_type: text
+      - name: distribution_description
+        description: Information describing the distribution method or channel for the product.
+        data_type: text
+      - name: vendor_name
+        description: The name of the vendor supplying the product. This column helps identify the source of the product.
+        data_type: text
+      - name: upc
+        description: The Universal Product Code (UPC) associated with the product. This is a unique identifier used for tracking and inventory purposes.
+        data_type: bigint
+  - name: dim_imp_customer
+    description: The dim_imp_customer model is designed to provide a deduplicated and transformed view of customer data sourced from the int_imperial table in the public_intermediate schema. It includes key customer attributes such as customer_id, customer_name, pch_number, and province_code, ensuring data integrity and usability for downstream analytics.
+    columns:
+      - name: customer_id
+        description: A unique identifier for each customer, used to distinguish individual records.
+        data_type: integer
+      - name: customer_name
+        description: The name of the customer, representing their full name or business name.
+        data_type: text
+      - name: pch_number
+        description: The PCH (Personal Customer History) number associated with the customer, used for tracking customer-specific data.
+        data_type: integer
+      - name: province_code
+        description: A code representing the province associated with the customer. This is typically used for regional categorization and analysis.
+        data_type: text
+  - name: dim_imp_product
+    description: The dim_imp_product model is designed to create a dimension table for imperial products by transforming and deduplicating data from the intermediate source table. It includes key attributes such as item ID, description, DIN, category, size, and UPC/GTIN for analytical purposes.
+    columns:
+      - name: item_id
+        description: A unique identifier for each product item in the dataset.
+        data_type: integer
+      - name: item_description
+        description: A textual description providing details about the product item.
+        data_type: text
+      - name: din
+        description: The Drug Identification Number (DIN) assigned to pharmaceutical products for regulatory purposes.
+        data_type: text
+      - name: item_category
+        description: Represents the classification or grouping of the product based on its type or usage.
+        data_type: text
+      - name: item_size
+        description: Indicates the size or dimensions of the product, typically used for packaging or measurement purposes.
+        data_type: text
+      - name: upc_gtin
+        description: The Universal Product Code (UPC) or Global Trade Item Number (GTIN) used to uniquely identify the product in global trade and inventory systems.
+        data_type: character varying
+  - name: dim_imp_vendor
+    description: The dim_imp_vendor model is designed to create a dimension table for vendor data by transforming and deduplicating records from the intermediate source table. It extracts vendor_id and vendor_name fields, ensuring unique entries for downstream analysis.
+    columns:
+      - name: vendor_id
+        description: A unique identifier for each vendor, used to distinguish vendors within the dataset.
+        data_type: text
+      - name: vendor_name
+        description: The name of the vendor, representing the entity providing goods or services.
+        data_type: text
+  - name: dim_kf_customer
+    description: The dim_kf_customer model is designed to provide a deduplicated and transformed view of customer data sourced from the int_kohl_and_frisch table. It includes key attributes such as customer numbers, store names, store IDs, and store provinces, enabling streamlined analysis and reporting.
+    columns:
+      - name: pch_number
+        description: Represents the unique identifier for a customer in the Kohl and Frisch dataset.
+        data_type: integer
+      - name: pch_store_name
+        description: Denotes the name of the store associated with the customer in the Kohl and Frisch dataset.
+        data_type: text
+      - name: store_id
+        description: A unique identifier for the store, used to distinguish between different store locations.
+        data_type: character varying
+      - name: store_name
+        description: The name of the store associated with the customer, providing a unique identifier for the store's branding or location.
+        data_type: text
+      - name: store_province
+        description: The province where the store is located, indicating the geographical region of the store.
+        data_type: text
+  - name: dim_kf_product
+    description: The dim_kf_product model is designed to create a dimension table for Kohl and Frisch product data. It processes data from the intermediate source table 'int_kohl_and_frisch', applies transformations to select relevant columns, and removes duplicate records to ensure data integrity. The resulting table provides a clean and structured view of product attributes such as item ID, description, type, program, molecule group, UPC, and brand/generic flag.
+    columns:
+      - name: item_id
+        description: A unique identifier for each product item in the dataset.
+        data_type: integer
+      - name: item_description
+        description: A textual description providing details about the product item.
+        data_type: text
+      - name: item_type
+        description: The category or classification of the product item, indicating its type.
+        data_type: text
+      - name: program
+        description: Indicates the specific program or initiative associated with the product, which may define its purpose or target audience.
+        data_type: text
+      - name: molecule_group_extended
+        description: Represents the extended classification of the molecule group, providing additional details about the chemical or pharmaceutical composition.
+        data_type: text
+      - name: upc
+        description: The Universal Product Code (UPC) is a unique identifier for the product, used for tracking and inventory purposes.
+        data_type: character varying
+      - name: brand_generic_flag
+        description: Indicates whether the product is branded or generic. A flag used to differentiate between brand-name products and their generic counterparts.
+        data_type: text
+  - name: dim_kf_vendor
+    description: The dim_kf_vendor model is designed to provide a deduplicated list of vendors sourced from the intermediate table int_kohl_and_frisch. It extracts vendor_name and vendor_id, ensuring data integrity by removing duplicate entries.
+    columns:
+      - name: vendor_name
+        description: The name of the vendor as provided in the source data.
+        data_type: text
+      - name: vendor_id
+        description: A unique identifier for the vendor, used to distinguish between different vendors in the dataset.
+        data_type: text
+  - name: dim_nuq_customer
+    description: The dim_nuq_customer model is designed to create a dimension table for NuQuest customers. It sources data from the intermediate table int_nuquest, transforms it by selecting relevant columns such as customer_id, pch_number, customer_name, vendor_name, and province, and ensures data quality by deduplicating the records. This model provides a clean and consolidated view of customer information for analytical purposes.
+    columns:
+      - name: customer_id
+        description: A unique identifier for each customer, used to distinguish individual customers within the dataset.
+        data_type: character varying
+      - name: pch_number
+        description: The purchase number associated with a customer, representing a specific transaction or order.
+        data_type: integer
+      - name: customer_name
+        description: The name of the customer, used for identification and reference purposes.
+        data_type: text
+      - name: vendor_name
+        description: The name of the vendor associated with the customer. This column helps identify the vendor providing goods or services.
+        data_type: text
+      - name: province
+        description: The province where the customer is located. This column is useful for geographical segmentation and analysis.
+        data_type: text
+  - name: dim_nuq_product_and_vendor
+    description: The dim_nuq_product_and_vendor model is designed to provide a deduplicated view of product and vendor information sourced from the int_nuquest intermediate table. It includes key attributes such as item ID, DIN (Drug Identification Number), item description, GTIN (Global Trade Item Number), and vendor name, enabling streamlined analysis and reporting of product and vendor data.
+    columns:
+      - name: item_id
+        description: A unique identifier for each product item in the dataset.
+        data_type: character varying
+      - name: din
+        description: The Drug Identification Number (DIN) associated with the product, used for regulatory and identification purposes.
+        data_type: integer
+      - name: item_description
+        description: A textual description of the product item, providing details about its characteristics or usage.
+        data_type: text
+      - name: gtin
+        description: The Global Trade Item Number (GTIN) is a unique identifier for trade items, used to identify products globally in the supply chain.
+        data_type: character varying
+      - name: vendor_name
+        description: The name of the vendor or supplier associated with the product.
+        data_type: text
+  - name: fct_fjw_sales
+    description: The fct_fjw_sales model consolidates sales data by combining information from the intermediate sales table (int_fj_wadden) with customer and product details from the core dimension tables (dim_fjw_customer and dim_fjw_product_and_vendor). It ensures data integrity by deduplicating records and provides a comprehensive view of sales transactions, including invoice details, customer information, product data, shipment quantities, and invoiced amounts.
+    columns:
+      - name: invoice_id
+        description: A unique identifier for each invoice, representing a specific transaction in the sales data.
+        data_type: integer
+      - name: item_id
+        description: A unique identifier for each product or item sold, used to track inventory and sales performance.
+        data_type: character varying
+      - name: customer_id
+        description: A unique identifier for each customer, enabling the association of sales data with specific customers.
+        data_type: integer
+      - name: invoice_date
+        description: The date on which the invoice was issued for the transaction.
+        data_type: date
+      - name: quantity_shipped
+        description: The number of items shipped to the customer as part of the transaction.
+        data_type: integer
+      - name: invoiced_amount
+        description: The total monetary value of the invoice for the transaction.
+        data_type: numeric
+  - name: fct_imp_sales
+    description: The fct_imp_sales model aggregates and transforms sales data from the intermediate source table, int_imperial, by joining it with dimension tables for customers, products, and vendors. It generates a unique sales_id for each record using a hash function and ensures deduplication of the data. The model provides detailed sales metrics, including quantities sold, amounts with and without upcharges, draw rates, rec rates, and normalized weighted distribution averages (nwda), along with the sales month.
+    columns:
+      - name: sales_id
+        description: A unique identifier for each sales record, generated using a hash of item_id, vendor_id, customer_id, and sales_month.
+        data_type: text
+      - name: item_id
+        description: The unique identifier for the product being sold, sourced from the dim_imp_product table.
+        data_type: integer
+      - name: vendor_id
+        description: The unique identifier for the vendor supplying the product, sourced from the dim_imp_vendor table.
+        data_type: text
+      - name: customer_id
+        description: A unique identifier for the customer associated with the sales transaction. This is sourced from the dim_imp_customer table.
+        data_type: integer
+      - name: quantity_sold
+        description: The total quantity of items sold in the sales transaction. This represents the number of units purchased by the customer.
+        data_type: integer
+      - name: amount_less_upcharge
+        description: The total monetary amount of the sales transaction before any upcharges are applied. This reflects the base cost of the items sold.
+        data_type: numeric
+      - name: amount_with_upcharge
+        description: The total sales amount including any additional upcharges applied to the base price.
+        data_type: numeric
+      - name: draw_rate
+        description: The percentage rate at which items are drawn or utilized from inventory during the sales process.
+        data_type: numeric
+      - name: rec_rate
+        description: The recovery rate indicating the percentage of items or costs recovered during the sales cycle.
+        data_type: numeric
+      - name: nwda
+        description: Represents the National Wholesale Distributor Allowance, which is a financial metric used to calculate distributor-specific adjustments.
+        data_type: character varying
+      - name: sales_month
+        description: Indicates the month during which the sales transaction occurred, formatted as a date or timestamp.
+        data_type: date
+  - name: fct_kf_sales
+    description: The fct_kf_sales model represents the fact table for Kohl and Frisch sales data. It consolidates information from multiple dimensions, including vendor, product, and customer, to provide a comprehensive view of sales transactions. The model includes key metrics such as quantity sold, total sales value, draw rate, rebate amounts, and compliance flags. Additionally, it generates a unique sales_id for each transaction using a surrogate key derived from vendor, item, store, and sales date attributes. This model is designed to support analytical queries and reporting on sales performance and compliance.
+    columns:
+      - name: sales_id
+        description: A unique identifier for each sales transaction, generated using a hash of vendor_id, item_id, store_id, and sales_date.
+        data_type: text
+      - name: vendor_id
+        description: The unique identifier for the vendor associated with the sales transaction.
+        data_type: text
+      - name: item_id
+        description: The unique identifier for the product involved in the sales transaction.
+        data_type: integer
+      - name: store_id
+        description: Unique identifier for the store where the sales transaction occurred.
+        data_type: character varying
+      - name: sales_date
+        description: The date on which the sales transaction took place.
+        data_type: date
+      - name: quantity
+        description: The number of items sold in the sales transaction.
+        data_type: integer
+      - name: total_value
+        description: Represents the total monetary value of sales transactions for a given item, store, and date.
+        data_type: numeric
+      - name: draw_rate
+        description: Indicates the rate at which inventory is drawn down or consumed, typically expressed as a percentage.
+        data_type: numeric
+      - name: rec_rate
+        description: Represents the recovery rate, which measures the proportion of sales that qualify for rebates or compliance incentives.
+        data_type: numeric
+      - name: k_and_f_qualified
+        description: Indicates whether the sales transaction meets Kohl & Frisch's qualification criteria. Typically used to determine eligibility for specific programs or rebates.
+        data_type: integer
+      - name: k_and_f_rebate
+        description: Represents the rebate amount associated with the sales transaction as per Kohl & Frisch's rebate policies.
+        data_type: numeric
+      - name: compliance_flag
+        description: A flag indicating whether the sales transaction complies with Kohl & Frisch's compliance standards. Useful for monitoring adherence to company policies.
+        data_type: text
+  - name: fct_nuq_sales
+    description: The fct_nuq_sales model represents the fact table for sales data in the NuQuest system. It combines information from intermediate sales data, customer details, and product/vendor details to provide a comprehensive view of sales transactions. The model includes key metrics such as quantity shipped, amount invoiced, draw rate, and rec rate, along with unique identifiers for sales, customers, and items. The data is deduplicated to ensure accuracy and integrity.
+    columns:
+      - name: sales_id
+        description: A unique identifier for each sales transaction, generated using a hash of the item ID, customer ID, and sales date.
+        data_type: text
+      - name: customer_id
+        description: The unique identifier for the customer associated with the sales transaction.
+        data_type: character varying
+      - name: item_id
+        description: The unique identifier for the item involved in the sales transaction.
+        data_type: character varying
+      - name: sales_date
+        description: The date on which the sales transaction occurred.
+        data_type: date
+      - name: quantity_shipped
+        description: The number of items shipped to the customer as part of the sales transaction.
+        data_type: integer
+      - name: amount_invoiced
+        description: The total monetary amount invoiced for the sales transaction.
+        data_type: numeric
+      - name: draw_rate
+        description: The rate at which inventory is drawn down or utilized over a specific period, typically used to measure consumption or usage patterns.
+        data_type: numeric
+      - name: rec_rate
+        description: The rate at which items or inventory are replenished or received, often used to track supply chain efficiency.
+        data_type: numeric
